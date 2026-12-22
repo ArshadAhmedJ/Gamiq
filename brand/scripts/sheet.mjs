@@ -1,0 +1,17 @@
+import { Resvg } from '@resvg/resvg-js';
+import { readFileSync, writeFileSync } from 'node:fs';
+const T = process.argv[2];
+const rd=(p)=>readFileSync('../logo/'+p,'utf8').replace(/<\?xml.*?\?>/,'').replace(/<svg[^>]*>/,'').replace('</svg>','').replace(/<title[\s\S]*?<\/title>/,'');
+const vb=(p)=>readFileSync('../logo/'+p,'utf8').match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+let y=10, body='';
+const put=(file,x,y0,w,bg)=>{const [vw,vh]=vb(file),s=w/vw;body+=`<g transform="translate(${x} ${y0}) scale(${s})">${rd(file)}</g>`;return vh*s};
+body+='<rect width="1000" height="900" fill="#fff"/><rect y="450" width="1000" height="450" fill="#0B0D10"/>';
+let h=put('hitch-map-primary-light.svg',20,20,420); put('hitch-map-compact-light.svg',480,30,340);
+put('hitch-map-compact-mono.svg',480,130,240);
+put('hitch-map-primary-dark.svg',20,470,420); put('hitch-map-compact-dark.svg',480,480,340); put('hitch-map-compact-white.svg',480,580,240);
+put('hitch-map-symbol.svg',20,150,64);put('hitch-map-symbol-mono.svg',100,150,64);put('hitch-map-symbol-small.svg',180,150,64);put('hitch-map-app-icon.svg',260,150,64);
+put('hitch-map-symbol-dark.svg',20,600,64);put('hitch-map-symbol-white.svg',100,600,64);put('hitch-map-symbol-small.svg',180,600,64);
+put('hitch-map-symbol-small.svg',20,300,16);put('hitch-map-symbol-small.svg',50,300,24);put('hitch-map-symbol.svg',90,300,24);put('hitch-map-symbol.svg',130,300,20);
+put('hitch-map-symbol-small.svg',20,760,16);put('hitch-map-symbol-small.svg',50,760,24);put('hitch-map-symbol-dark.svg',90,760,24);
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" width="1000" height="900">${body}</svg>`;
+writeFileSync(T+'/sheet.png', new Resvg(svg,{fitTo:{mode:'width',value:1500}}).render().asPng());

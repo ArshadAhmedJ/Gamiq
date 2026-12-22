@@ -1,0 +1,6 @@
+node_modules
+dist
+public/basemap
+public/shots
+public/brand
+public/favicon.svg

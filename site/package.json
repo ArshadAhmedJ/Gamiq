@@ -1,0 +1,24 @@
+{
+  "name": "hitch-map-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "dev": "node scripts/copy-assets.mjs && vite --port 5403 --strictPort",
+    "build": "node scripts/copy-assets.mjs && vite build",
+    "preview": "vite preview --port 5403 --strictPort"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0",
+    "lucide-react": "^1.94.0",
+    "maplibre-gl": "^6.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

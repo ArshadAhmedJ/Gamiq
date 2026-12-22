@@ -1,0 +1,23 @@
+{
+  "name": "gamiq-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts GamiqDemo out/gamiq-demo.mp4",
+    "render:draft": "remotion render src/index.ts GamiqDemo out/draft.mp4 --crf=28 --scale=0.5",
+    "render:teaser": "remotion render src/index.ts GamiqTeaser out/teaser.mp4",
+    "render:thumb": "remotion still src/index.ts Thumbnail out/thumbnail.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.3"
+  }
+}

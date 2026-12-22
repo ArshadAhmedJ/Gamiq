@@ -1,0 +1,62 @@
+/* Hotspot evidence panel (Jira issue panel). Component styles live in common/ds.css. One spacing scale: 4/8/12/16/24/32. */
+.panel { display: flex; flex-direction: column; gap: 24px; max-width: 880px; margin: 0 auto; padding: 16px 16px 32px; container-type: inline-size; }
+.phead { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.levelmap { background: var(--hm-surface-sunken); }
+/* The marker's second line repeats the state shown in the card above, so the crop hides it. */
+.cropbox .hm-map text tspan { display: none; }
+.sh { font-size: var(--hm-text-sm); font-weight: var(--hm-weight-semibold); color: var(--hm-text); }
+.psec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cropbox { position: relative; height: 200px; border-radius: var(--hm-radius-md); border: 1px solid var(--hm-border); overflow: hidden; }
+.ovl { display: flex; flex-direction: column; gap: 8px; }
+.ovl li { display: flex; gap: 8px; font-size: var(--hm-text-sm); }
+.ovl svg { margin-top: 4px; color: var(--hm-text-muted); flex: none; }
+.override { padding-top: 8px; border-top: 1px solid var(--hm-border); }
+.mockbar:not(.inline) { position: fixed; right: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: var(--hm-radius-lg); border: 1px solid var(--hm-border-strong); background: var(--hm-surface-raised); }
+
+/* Evidence states: tone + icon + words; the look (solid, dashed, outline, filled) adds a second cue. */
+.stag { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 4px 8px; border-radius: var(--hm-radius-pill); font-size: var(--hm-text-xs); font-weight: var(--hm-weight-semibold); border: 1.5px solid currentColor; white-space: nowrap; }
+.stag.lg { padding: 4px 12px; font-size: var(--hm-text-sm); }
+.stag.critical { color: var(--hm-critical-text); background: var(--hm-critical-bg); }
+.stag.warning { color: var(--hm-warning-text); background: transparent; border-style: dashed; }
+.stag.success { color: var(--hm-success-text); background: transparent; }
+.stag.success.filled { background: var(--hm-success); border-color: var(--hm-success); color: var(--hm-bg); }
+.stag.neutral { color: var(--hm-text-muted); background: transparent; }
+
+/* The gate card: the one block that answers "can this go to Done?". Tint only, no accent stripe. */
+.gate { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--hm-radius-lg); border: 1px solid var(--hm-border); background: var(--hm-surface); }
+.gate.critical { background: var(--hm-critical-bg); }
+.gate.warning { background: var(--hm-warning-bg); }
+.gate.success { background: var(--hm-success-bg); }
+.gate-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gate-line { font-size: var(--hm-text-md); font-weight: var(--hm-weight-medium); line-height: 1.4; }
+.gate-refused { font-size: var(--hm-text-sm); color: var(--hm-critical-text); }
+.gate-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Before and after: bars on one shared scale, with the budget as a line. */
+.ba { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@container (min-width: 520px) { .ba { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.ba-m { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ba-h { font-size: var(--hm-text-sm); color: var(--hm-text-muted); }
+.ba-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: var(--hm-text-sm); }
+.ba-track { position: relative; height: 16px; border-radius: var(--hm-radius-sm); background: var(--hm-surface-sunken); }
+.ba-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: var(--hm-radius-sm); background: var(--hm-text-subtle); min-width: 2px; }
+.ba-bar.bad { background: var(--hm-critical); }
+.ba-bar.good { background: var(--hm-success); }
+.ba-budget { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--hm-text); opacity: .7; }
+.ba-val { font-weight: var(--hm-weight-semibold); text-align: right; min-width: 64px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--hm-text-sm); }
+.facts > div { display: flex; gap: 8px; }
+.facts dt { color: var(--hm-text-muted); }
+.facts dd { font-weight: var(--hm-weight-medium); }
+
+.fixrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fixrow label { font-size: var(--hm-text-sm); font-weight: var(--hm-weight-semibold); }
+.cap summary { cursor: pointer; font-size: var(--hm-text-sm); font-weight: var(--hm-weight-semibold); padding: 4px 0; }
+
+/* Teamwork Graph builds: icon + words + source and time on every row. */
+.tgline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--hm-text-sm); color: var(--hm-text-muted); }
+.tgrows { display: flex; flex-direction: column; border: 1px solid var(--hm-border); border-radius: var(--hm-radius-md); overflow: hidden; }
+.tgrows li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; font-size: var(--hm-text-sm); background: var(--hm-surface); }
+.tgrows li + li { border-top: 1px solid var(--hm-border); }
+.tgrow-name { flex: 1; min-width: 160px; font-weight: var(--hm-weight-medium); }

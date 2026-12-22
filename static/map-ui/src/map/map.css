@@ -1,0 +1,49 @@
+.hm-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  background: var(--hm-surface-sunken, #E3E6E9);
+  font-family: var(--hm-font-sans, system-ui, sans-serif);
+  color: var(--hm-text, #12161B);
+  isolation: isolate;
+}
+.hm-map .hm-map__gl { position: absolute; inset: 0; }
+
+/* controls */
+.hm-map__controls {
+  position: absolute; top: var(--hm-space-3, 12px); right: var(--hm-space-3, 12px);
+  display: flex; flex-direction: column;
+  background: var(--hm-surface-raised, #fff);
+  border: 1px solid var(--hm-border, #D2D7DC);
+  border-radius: var(--hm-radius-lg, 8px);
+  box-shadow: var(--hm-shadow-1, 0 1px 2px rgba(18, 22, 27, .12));
+  overflow: hidden; z-index: 2;
+}
+.hm-map__btn {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  background: transparent; color: var(--hm-text-muted, #3D4651); border: 0; cursor: pointer;
+  transition: background var(--hm-dur-fast, 120ms) var(--hm-ease, ease), color var(--hm-dur-fast, 120ms) var(--hm-ease, ease);
+}
+.hm-map__btn + .hm-map__btn { border-top: 1px solid var(--hm-border, #D2D7DC); }
+.hm-map__btn:hover { background: var(--hm-surface-sunken, #E3E6E9); color: var(--hm-text, #12161B); }
+.hm-map__btn:focus-visible { outline: 2px solid var(--hm-focus-ring, #050505); outline-offset: -2px; }
+
+/* world-unit scale (never metres: the level is not a real place) */
+.hm-map__scale {
+  position: absolute; left: var(--hm-space-3, 12px); bottom: 34px; z-index: 2;
+  display: flex; flex-direction: column; gap: 3px; pointer-events: none;
+  font-size: var(--hm-text-xs, 11px); color: var(--hm-text-muted, #3D4651);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px var(--hm-surface, #F4F5F6), 0 0 3px var(--hm-surface, #F4F5F6);
+}
+.hm-map__scale-bar { display: block; height: 6px; border: 1.5px solid var(--hm-text-muted, #3D4651); border-top: 0; }
+
+.hm-map__caption {
+  position: absolute; left: var(--hm-space-3, 12px); bottom: 8px; margin: 0; z-index: 2;
+  max-width: calc(100% - 320px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--hm-text-xs, 11px); line-height: 18px; color: var(--hm-text-muted, #3D4651);
+  background: color-mix(in srgb, var(--hm-surface, #F4F5F6) 90%, transparent);
+  padding: 0 var(--hm-space-2, 8px); border-radius: var(--hm-radius-sm, 4px);
+}

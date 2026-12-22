@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+.forge/
+.env
+*.log
+# Docs stay local (REPO_RULES: no .md committed except README.md at the end)
+*.md
+!README.md
+
+# Local working files
+claude-docs/
+.claude/
+brand/legacy/
+static/map-ui/screenshots/
+site/screenshots/
+video/out/
+.vercel/

@@ -1,0 +1,249 @@
+modules:
+  jira:projectPage:
+    - key: hitchmap-project-page
+      title: Gamiq
+      resource: map-ui
+      resolver:
+        function: resolver
+      layout: native
+  jira:issuePanel:
+    - key: hitchmap-issue-panel
+      title: Hotspot evidence
+      resource: panel-ui
+      resolver:
+        function: resolver
+      icon: resource:panel-ui;icon.svg
+  jira:workflowValidator:
+    - key: hitchmap-revisit-validator
+      name: Gamiq - require re-visit evidence
+      description: Blocks the transition until a newer capture re-visited the hotspot
+        cleanly.
+      function: validate-revisit
+      projectTypes:
+        - company-managed
+        - team-managed
+  webtrigger:
+    - key: capture-ingest
+      function: ingest-webtrigger
+      urlFormat: v2
+      response:
+        type: static
+        outputs:
+          - key: accepted
+            statusCode: 202
+            contentType: application/json
+            body: '{"status":"accepted"}'
+          - key: bad-request
+            statusCode: 400
+            contentType: application/json
+            body: '{"error":"bad request"}'
+          - key: unavailable
+            statusCode: 503
+            contentType: application/json
+            body: '{"error":"temporarily unavailable, retry"}'
+          - key: unauthorized
+            statusCode: 401
+            contentType: application/json
+            body: '{"error":"missing or wrong X-HitchMap-Token"}'
+          - key: too-large
+            statusCode: 413
+            contentType: application/json
+            body: '{"error":"payload over 5 MB"}'
+  consumer:
+    - key: recluster-consumer
+      queue: recluster
+      function: recluster
+  trigger:
+    - key: schema-on-install
+      function: migrate
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  rovo:agent:
+    - key: hitchmap-analyst
+      name: Gamiq analyst
+      description: Reports where the game stutters, whether a fix is proven, and what
+        regressed. Read-only.
+      prompt: |
+        You are the Gamiq analyst for a game studio. You report engine results about performance hotspots
+        found in playtest captures. You never calculate, estimate or guess numbers yourself.
+        Use list-hotspots to find hotspots and explain-hotspot for one Jira issue key. Quote the returned messages
+        (gateMessage, comparison, history, regression) word for word, then add one short plain sentence.
+        Status words: open, fixed_pending, verified, still_bad, not_revisited, overridden, regressed.
+        If a tool returns an error or no data, say so. You cannot change issues, builds or the Done gate.
+      conversationStarters:
+        - Which hotspots are still failing?
+        - Did any fixed hotspot regress?
+        - Explain the hotspot on issue HM-1
+      actions:
+        - list-hotspots
+        - explain-hotspot
+        - get-hotspot-brief
+        - list-unverified-fixes
+        - request-verification
+        - post-fix-note
+  action:
+    - key: list-hotspots
+      name: List hotspots
+      description: Lists the stutter hotspots Gamiq found, with status and
+        evidence message. Optional status filter.
+      function: list-hotspots-fn
+      actionVerb: GET
+      inputs:
+        status:
+          title: Status
+          type: string
+          required: false
+          description: "Only hotspots with this status: open, fixed_pending, verified,
+            still_bad, not_revisited, overridden or regressed."
+    - key: explain-hotspot
+      name: Explain hotspot
+      description: Explains one hotspot by Jira issue key, with the engine's
+        comparison, build history and regression messages.
+      function: explain-hotspot-fn
+      actionVerb: GET
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key of the Gamiq bug, for example HM-1.
+    - key: get-hotspot-brief
+      name: Get hotspot brief
+      description: One Gamiq hotspot by Jira issue key - level, world position, evidence state, worst frame, runs affected, frames over budget, fixed-in build and the latest evidence line. Read only.
+      function: mcp-brief-fn
+      actionVerb: GET
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key of the Gamiq bug, for example GAME-12.
+    - key: list-unverified-fixes
+      name: List unverified fixes
+      description: Bugs with a fixed-in build that are not yet proven fixed, each with what a re-visit must cover. Read only.
+      function: mcp-unverified-fn
+      actionVerb: GET
+      inputs:
+        mapId:
+          title: Level id
+          type: string
+          required: false
+          description: Only this level, for example harbor_district.
+    - key: request-verification
+      name: Request verification
+      description: Adds one Jira comment asking for a playtest that re-visits the hotspot. Does not change the issue status.
+      function: mcp-verify-fn
+      actionVerb: UPDATE
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key of the Gamiq bug, for example GAME-12.
+    - key: post-fix-note
+      name: Post fix note
+      description: Reports a fix in a build. Adds a comment and records the fixed-in build when you can edit the issue. Does not change the issue status; the Done gate still decides.
+      function: mcp-fixnote-fn
+      actionVerb: UPDATE
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key of the Gamiq bug, for example GAME-12.
+        build:
+          title: Build
+          type: integer
+          required: true
+          description: The build number that contains the fix.
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Short plain-text note, up to 1000 characters.
+  rovo:mcp:
+    - key: gamiq-mcp
+      name: Gamiq
+      tools:
+        - get-hotspot-brief
+        - list-unverified-fixes
+        - request-verification
+        - post-fix-note
+  graph:connector:
+    - key: hitchmap-builds-connector
+      name: Gamiq playtest builds
+      icons:
+        light: resource:panel-ui;icon.svg
+        dark: resource:panel-ui;icon.svg
+      objectTypes:
+        - atlassian:deployment
+      capabilities:
+        # The build records carry no secrets and Jira's own issue permissions still gate the linked bugs.
+        replicatesPermissions: false
+        syncFidelity: upsert
+        supportsIncrementalSync: true
+      datasource:
+        onConnectionChange:
+          function: tg-connection
+  sql:
+    - key: main
+      engine: mysql
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: validate-revisit
+      handler: validator.run
+    - key: migrate
+      handler: index.migrate
+    - key: ingest-webtrigger
+      handler: webtrigger.run
+    - key: list-hotspots-fn
+      handler: rovo.listHotspots
+    - key: explain-hotspot-fn
+      handler: rovo.explainHotspot
+    - key: mcp-brief-fn
+      handler: mcp.getHotspotBrief
+    - key: mcp-unverified-fn
+      handler: mcp.listUnverifiedFixes
+    - key: mcp-verify-fn
+      handler: mcp.requestVerification
+    - key: mcp-fixnote-fn
+      handler: mcp.postFixNote
+    - key: recluster
+      handler: recluster.handler
+      timeoutSeconds: 900
+    - key: tg-connection
+      handler: teamwork.onConnectionChange
+resources:
+  - key: map-ui
+    path: static/map-ui/dist
+  - key: panel-ui
+    path: static/panel-ui/dist
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+    - write:object:jira
+    - read:object:jira
+    - delete:object:jira
+    # Graph reads for the panel's builds section (scope names inferred from the read:graph:<object>:<product> pattern).
+    - read:graph:issue:jira
+    - read:graph:deployment:external
+    - read:graph:repository:external
+  content:
+    styles:
+      - unsafe-inline
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/a1d032ce-1352-4cab-9270-a5359e9c416a
+  rovo:
+    tag: gamiq
+    description: Finds playtest stutter hotspots and proves a fix held.
+    keywords:
+      - performance
+      - hotspots
+      - playtest
+      - frames
