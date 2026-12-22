@@ -20,5 +20,7 @@ export const theme = {
   logoFile: 'brand/gamiq-logo-primary.svg' as string | null,
   logoMarkFile: 'brand/gamiq-symbol.svg',
   logoAspect: 288.02 / 96,
+  // print inks for the comic scenes; cyan, magenta and yellow are plates and grounds, never a state
+  comic: {ink: '#08090C', paper: '#FBF6E9', night: '#161A2E', cyan: '#18C9EE', magenta: '#FF3D9A', yellow: '#FFE03A', violet: '#4B2BD6'},
   map: {land: '#171C21', grid: '#1D242B', water: '#1B3140', shore: '#2A4B5E', block: '#20272E', blockEdge: '#2E3842', path: '#56616E', bridge: '#8A94A1'},
 };

@@ -13,7 +13,10 @@ export const Subtitles: React.FC = () => {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  return (
+  return <Caption text={cap.text} opacity={opacity} />;
+};
+
+export const Caption: React.FC<{text: string; opacity?: number}> = ({text, opacity = 1}) => (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 56, pointerEvents: 'none'}}>
       <div
         style={{
@@ -30,8 +33,7 @@ export const Subtitles: React.FC = () => {
           borderRadius: 16,
         }}
       >
-        {cap.text}
+        {text}
       </div>
     </AbsoluteFill>
-  );
-};
+);

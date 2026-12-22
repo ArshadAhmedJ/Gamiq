@@ -1,56 +1,96 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
-import {Counter} from '../components/Counter';
+import {AbsoluteFill, Sequence} from 'remotion';
+import {Balloon, Burst, Cuts, Flash, Ground, Ink, Note, SpeedLines, Stack} from '../components/Comic';
 import {Fade} from '../components/Fade';
-import {HarborMap} from '../components/HarborMap';
 import {Shots} from '../components/Shots';
-import {TitleCard} from '../components/TitleCard';
-import {FIX_BUILD, REVISIT_FRAMES} from '../data/demo';
+import {FIX_BUILD} from '../data/demo';
 import {SLOTS, sec} from '../data/timing';
 import {theme} from '../theme';
-import {prog} from '../util';
 
-const Pill: React.FC<{children: React.ReactNode; color?: string}> = ({children, color = theme.line}) => (
-  <span style={{display: 'inline-block', margin: '0 8px', padding: '10px 26px', borderRadius: 40, border: `3px solid ${color}`, color: theme.ink, fontSize: 40, fontWeight: 700}}>{children}</span>
-);
-
-const FixCard: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{background: theme.bg, fontFamily: theme.fontSans}}>
-      <div style={{position: 'absolute', left: 60, top: 140, opacity: 0.55}}>
-        <HarborMap width={1000} height={800} camera={{cx: 1000, cy: 600, scale: 2.2}} pathsAt={-60} spots={{A: {appearAt: -30}}} />
-      </div>
-      <div style={{position: 'absolute', left: 1100, top: 300, width: 740, opacity: prog(f, 8, 20)}}>
-        <div style={{fontSize: 30, letterSpacing: 0, color: theme.jira, fontWeight: 800}}>The fix</div>
-        <div style={{fontSize: 120, fontWeight: 900, color: theme.ink, lineHeight: 1.05}}>Fixed in build {FIX_BUILD}</div>
-        <div style={{fontSize: 44, color: theme.muted, marginTop: 24}}>…says the developer.</div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
+const C = theme.comic;
 const SAMPLED = 78;
 
-const Refused: React.FC = () => (
-  <TitleCard kicker="Jira workflow" title="Done transition blocked" titleSize={124} tone="hot" sub="No playtest of build 512 has been back to the bridge yet.">
-    <div style={{marginTop: 50}}>
-      <Pill>In Review</Pill><span style={{fontSize: 44, color: theme.hot}}>→ ✕ →</span><Pill color={theme.hot}>Done</Pill>
-    </div>
-  </TitleCard>
+const Says: React.FC = () => (
+  <Ground bg={C.cyan} dots={C.violet} dots2={C.yellow}>
+    <Balloon x={260} y={90} w={1400} h={600} size={190}>“It’s fixed, in build {FIX_BUILD}.”</Balloon>
+    <Note x={210} y={800} at={12} size={54}>says a developer</Note>
+  </Ground>
 );
 
-const Verified: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <TitleCard kicker="Build 512" title="Proven fixed" titleSize={170} tone="ok">
-      <div style={{fontSize: 44, color: theme.ink, marginTop: 30}}>
-        revisited <b style={{color: theme.ok}}>~<Counter to={REVISIT_FRAMES} start={20} dur={50} /></b> played frames ({SAMPLED} sampled) in build 512 · <b style={{color: theme.ok}}>0</b> over budget
-      </div>
-      <div style={{marginTop: 40, opacity: prog(f, 110, 15)}}><Pill color={theme.ok}>Done ✓ passes</Pill></div>
-    </TitleCard>
-  );
-};
+const ProveIt: React.FC = () => (
+  <Ground bg={C.ink} dots={C.magenta}>
+    <SpeedLines color={C.paper} />
+    <Burst color={C.violet} salt={2} />
+    <Stack hit={0} gap={0}>
+      <Ink size={130}>Fine.</Ink>
+      <Ink size={340} at={9} gap={6} color={C.yellow}>Prove it.</Ink>
+    </Stack>
+    <Flash at={9} />
+  </Ground>
+);
+
+const Refused: React.FC = () => (
+  <Cuts
+    cuts={[
+      [0, 2, (
+        <Ground key="1" bg={C.ink} dots={theme.hot}>
+          <SpeedLines color={C.paper} />
+          <Burst color={theme.hot} salt={7} />
+          <Stack hit={0}><Ink size={330}>Refused.</Ink></Stack>
+          <Flash at={0} />
+        </Ground>
+      )],
+      [2, 5, (
+        <Ground key="2" bg={C.night} dots={theme.hot}>
+          <Stack gap={30}>
+            <Ink size={170} gap={4}>Nobody has played</Ink>
+            <Ink size={170} at={12} gap={4}>through that spot</Ink>
+            <Ink size={170} at={27} gap={4} color={C.yellow}>since the fix.</Ink>
+          </Stack>
+        </Ground>
+      )],
+    ]}
+  />
+);
+
+const Verified: React.FC = () => (
+  <Cuts
+    cuts={[
+      [0, 2.4, (
+        <Ground key="1" bg={C.violet} dots={C.cyan}>
+          <Stack gap={0}>
+            <Ink size={420} color={C.yellow}>{String(SAMPLED)}</Ink>
+            <Ink size={170} at={12}>frames measured.</Ink>
+          </Stack>
+        </Ground>
+      )],
+      [2.4, 5, (
+        <Ground key="2" bg={C.night} dots={theme.ok}>
+          <Stack gap={30}>
+            <Ink size={240} gap={6}>Not one</Ink>
+            <Ink size={240} at={15} gap={6} color={C.yellow}>of them slow.</Ink>
+          </Stack>
+        </Ground>
+      )],
+      [5, 8, (
+        <Ground key="3" bg={C.ink} dots={theme.ok}>
+          <SpeedLines color={C.paper} />
+          <Burst color={theme.ok} salt={9} />
+          <Stack hit={0} gap={0}>
+            <Ink size={270}>Proven</Ink>
+            <Ink size={330} at={6} color={C.yellow}>fixed.</Ink>
+          </Stack>
+          <Flash at={0} />
+        </Ground>
+      )],
+      [8, 10, (
+        <Ground key="4" bg={theme.ok} dots={C.yellow}>
+          <Stack><Ink size={210}>Now it closes.</Ink></Stack>
+        </Ground>
+      )],
+    ]}
+  />
+);
 
 export const Beat4: React.FC = () => {
   const a = SLOTS.beat4a;
@@ -61,19 +101,19 @@ export const Beat4: React.FC = () => {
   const verifiedDur = sec(50) - verifiedAt;
   return (
     <AbsoluteFill style={{background: theme.bg}}>
-      <Sequence durationInFrames={a.at + 10}><Fade dur={a.at + 10} inF={12} outF={10}><FixCard /></Fade></Sequence>
+      <Sequence durationInFrames={a.at + 12}><Cuts cuts={[[0, 2.1, <Says key="1" />], [2.1, a.at / 30 + 0.4, <ProveIt key="2" />]]} /></Sequence>
       <Sequence from={a.at} durationInFrames={a.dur}>
-        <Fade dur={a.dur} inF={10} outF={6}>
-          <Shots dur={a.dur} shots={[{img: 'b4-panel', t: 0, click: [368, 306], zoom: [600, 230, 1.35]}, {img: 'b4-typed', t: 3, click: [464, 306], zoom: [600, 230, 1.35]}, {img: 'b4-saved', t: 5.5, click: [304, 191], zoom: [600, 230, 1.35]}, {img: 'b4-refused', t: 8, zoom: [560, 190, 1.7]}]} />
+        <Fade dur={a.dur} inF={1} outF={1}>
+          <Shots dur={a.dur} shots={[{img: 'panel', t: 0, click: [237, 700], zoom: [480, 590, 1.5]}, {img: 'typed', t: 3, click: [322, 700], zoom: [480, 590, 1.5]}, {img: 'saved', t: 5.5, click: [182, 598], zoom: [480, 590, 1.5]}, {img: 'refused', t: 8, zoom: [480, 580, 1.85]}]} />
         </Fade>
       </Sequence>
-      <Sequence from={refusedAt} durationInFrames={refusedDur}><Fade dur={refusedDur} inF={4} outF={10}><Refused /></Fade></Sequence>
+      <Sequence from={refusedAt} durationInFrames={refusedDur}><Refused /></Sequence>
       <Sequence from={b.at} durationInFrames={b.dur}>
-        <Fade dur={b.dur} inF={10} outF={10}>
-          <Shots dur={b.dur} shots={[{img: 'b4-settings', t: 0, click: [462, 216], zoom: [520, 250, 1.3]}, {img: 'b4-settings-done', t: 5, zoom: [520, 250, 1.3]}, {img: 'b4-passed', t: 8, click: [304, 191], zoom: [600, 230, 1.35]}, {img: 'b4-proven', t: 13, zoom: [600, 230, 1.35]}]} />
+        <Fade dur={b.dur} inF={1} outF={1}>
+          <Shots dur={b.dur} shots={[{img: 'next', t: 0, click: [455, 400], zoom: [720, 380, 1.35]}, {img: 'loaded', t: 5, zoom: [720, 380, 1.35]}, {img: 'passed', t: 8, click: [182, 598], zoom: [480, 590, 1.5]}, {img: 'proven', t: 13}]} />
         </Fade>
       </Sequence>
-      <Sequence from={verifiedAt} durationInFrames={verifiedDur}><Fade dur={verifiedDur} inF={10} outF={15}><Verified /></Fade></Sequence>
+      <Sequence from={verifiedAt} durationInFrames={verifiedDur}><Verified /></Sequence>
     </AbsoluteFill>
   );
 };

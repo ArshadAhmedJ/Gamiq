@@ -1,28 +1,61 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Sequence} from 'remotion';
+import {Burst, Cuts, Flash, Ground, Ink, Note, Panel, SpeedLines, Stack} from '../components/Comic';
 import {Fade} from '../components/Fade';
 import {HarborMap} from '../components/HarborMap';
 import {Shots} from '../components/Shots';
 import {SLOTS, sec} from '../data/timing';
 import {theme} from '../theme';
-import {prog} from '../util';
 
-const Scene: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{background: theme.bg, fontFamily: theme.fontSans}}>
-      <div style={{position: 'absolute', left: 0, top: 0}}>
-        <HarborMap width={1100} height={1080} camera={{cx: 1600, cy: 820, scale: 2.2}} pathsAt={-60} spots={{C: {appearAt: -30, state: 'unvisited', showStats: true, labelAbove: true}}} />
-      </div>
-      <div style={{position: 'absolute', left: 1180, top: 230, width: 700, opacity: prog(f, 10, 20)}}>
-        <div style={{fontSize: 30, letterSpacing: 0, color: theme.warn, fontWeight: 800}}>Tunnel exit · build 512</div>
-        <div style={{fontSize: 100, fontWeight: 900, color: theme.ink, lineHeight: 1.05, marginTop: 10}}>Done transition blocked</div>
-        <div style={{fontSize: 48, color: theme.warn, fontWeight: 700, marginTop: 24}}>No playtest has been back here</div>
-        <div style={{fontSize: 44, color: theme.muted, marginTop: 36, opacity: prog(f, 60, 20)}}>No proof, so the bug stays open.</div>
-      </div>
-    </AbsoluteFill>
-  );
-};
+const C = theme.comic;
+
+const Tunnel: React.FC = () => (
+  <Ground bg={C.night} dots={theme.warn}>
+    <Panel x={90} y={60} w={1740} h={560} bg={theme.map.land} rot={1}><HarborMap width={1740} height={560} camera={{cx: 1600, cy: 900, scale: 2}} pathsAt={-60} spots={{C: {appearAt: -30, state: 'unvisited', labelAbove: true}}} /></Panel>
+    <div style={{position: 'absolute', top: 690, width: '100%', display: 'flex', justifyContent: 'center'}}><Ink size={145}>Nobody went back there.</Ink></div>
+  </Ground>
+);
+
+const Easy: React.FC = () => (
+  <Ground bg={C.cyan} dots={C.paper} dots2={C.violet}>
+    <Stack gap={30}>
+      <Ink size={190}>Easy to call that</Ink>
+      <Ink size={300} at={21} color={C.yellow} rot={2}>a pass.</Ink>
+    </Stack>
+  </Ground>
+);
+
+const NotChecked: React.FC = () => (
+  <Ground bg={C.ink} dots={theme.warn}>
+    <SpeedLines color={C.paper} />
+    <Burst color={theme.warn} salt={11} />
+    <Stack hit={0}><Ink size={250}>Not checked.</Ink></Stack>
+    <Note x={130} y={60} size={48}>Gamiq calls it what it is</Note>
+    <Flash at={0} />
+  </Ground>
+);
+
+const NoNews: React.FC = () => (
+  <Ground bg={C.magenta} dots={C.violet} dots2={C.yellow}>
+    <Stack gap={30}>
+      <Ink size={260}>No news</Ink>
+      <Ink size={190} at={18} gap={6} color={C.yellow} rot={2}>is not good news.</Ink>
+    </Stack>
+  </Ground>
+);
+
+const Open: React.FC = () => (
+  <Ground bg={C.night} dots={theme.warn}>
+    <Stack gap={30}>
+      <Ink size={200}>So the bug</Ink>
+      <Ink size={270} at={15} color={theme.warn}>stays open.</Ink>
+    </Stack>
+  </Ground>
+);
+
+const Scene: React.FC = () => (
+  <Cuts cuts={[[0, 2.8, <Tunnel key="1" />], [2.8, 5.2, <Easy key="2" />], [5.2, 7.8, <NotChecked key="3" />], [7.8, 10.6, <NoNews key="4" />], [10.6, 13, <Open key="5" />]]} />
+);
 
 export const Beat5: React.FC = () => {
   const s = SLOTS.beat5;
@@ -30,11 +63,11 @@ export const Beat5: React.FC = () => {
   return (
     <AbsoluteFill style={{background: theme.bg}}>
       <Sequence durationInFrames={s.dur}>
-        <Fade dur={s.dur} inF={10} outF={10}>
-          <Shots dur={s.dur} shots={[{img: 'b5-tunnel', t: 0, click: [304, 191], zoom: [600, 230, 1.35]}, {img: 'b5-refused', t: 5, zoom: [560, 190, 1.7]}]} />
+        <Fade dur={s.dur} inF={1} outF={1}>
+          <Shots dur={s.dur} shots={[{img: 'tunnel', t: 0, click: [182, 580], zoom: [480, 590, 1.5]}, {img: 'tunnel-refused', t: 5, zoom: [480, 580, 1.85]}]} />
         </Fade>
       </Sequence>
-      <Sequence from={s.dur} durationInFrames={rest}><Fade dur={rest} inF={12} outF={12}><Scene /></Fade></Sequence>
+      <Sequence from={s.dur} durationInFrames={rest}><Scene /></Sequence>
     </AbsoluteFill>
   );
 };
