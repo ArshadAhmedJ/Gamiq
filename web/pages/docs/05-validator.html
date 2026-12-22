@@ -1,0 +1,13 @@
+<!-- Make Jira enforce it | Add Gamiq's rule to your workflow, so Done needs proof everywhere in Jira. -->
+<p>The button in the bug panel always checks for proof. Add the rule to your workflow too, and nobody can drag an unproven bug to Done on the board either.</p>
+<ol>
+<li>Open <strong>Project settings &gt; Workflows</strong> and edit the workflow your bugs use.</li>
+<li>Select the transition into <strong>Done</strong>, then open <strong>Validators</strong>.</li>
+<li>Add <strong>Gamiq - require re-visit evidence</strong> and publish the workflow.</li>
+</ol>
+<p>In Gamiq, <strong>Integrations &gt; Done gate</strong> shows whether the rule was found. In a team-managed project this can't be checked automatically.</p>
+<h2>Good to know</h2>
+<ul>
+<li>The rule only affects bugs that Gamiq created. Other work in the same workflow moves as before.</li>
+<li>If the check itself fails with an error, the bug stays open. A fault never counts as proof.</li>
+</ul>

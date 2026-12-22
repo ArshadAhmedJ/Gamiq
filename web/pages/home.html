@@ -1,0 +1,70 @@
+<!-- Find every stutter in your game. Prove every fix. | Gamiq is a Jira app for game teams. It finds where a game stutters, creates one bug per spot, and keeps it open until a later playtest proves the fix. -->
+<section class="lander">
+  <div>
+    <div class="title wipe">
+      <h1><span>Proven</span><span>fixed.</span></h1>
+      <p>Find every stutter in your game. Prove every fix, in Jira.</p>
+    </div>
+    <div class="band wipe"><img src="/img/map.webp" alt="Gamiq in Jira: a level map with three problem spots, and the measurements for the bridge" width="1920" height="1080"></div>
+    <div class="feats">
+      <article data-in><h2>A place on the map, not “somewhere near the bridge”</h2><p>Slow frames from every playtest, grouped by where the player was.</p></article>
+      <article data-in><h2>One bug, not ten reports</h2><p>Each problem spot gets a single Jira bug that new playtests update.</p></article>
+      <article data-in><h2>Closed on proof, not on “seems fine”</h2><p>A later playtest has to pass through that spot with no slow frames.</p></article>
+    </div>
+  </div>
+  <aside class="side" data-pin>
+    <div class="about wipe"><p>A Jira app for the people who make games run smoothly.</p><img src="/logo-black.svg" alt="Gamiq" width="288" height="96"></div>
+    <div class="states wipe">
+      <div><h2>Every spot has a state</h2>
+      <ul class="mono"><li class="bad">Unresolved</li><li class="bad">Still failing</li><li class="warn">Not revisited</li><li class="good">Revisited, passed</li><li class="good">Proven fixed</li><li class="bad">Regressed</li></ul></div>
+      {{BARS}}
+    </div>
+    <a class="go" href="/docs"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M20 10H74V64M74 10L10 74" fill="none" stroke="currentColor" stroke-width="13"/></svg>Learn how to use Gamiq</a>
+  </aside>
+</section>
+
+<section class="how" id="how">
+  <div><h2>From a stutter to a fix you can trust.</h2><span class="arrows"><button data-move="-1" aria-label="Previous card">←</button><button data-move="1" aria-label="Next card">→</button></span></div>
+  <div class="track" tabindex="0" role="group" aria-label="How it works">
+    <article>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path class="draw" d="M8 150C50 150 50 60 100 90S150 60 192 40"/><g class="fill-bad"><circle cx="100" cy="90" r="4"/><circle cx="92" cy="82" r="3"/><circle cx="109" cy="84" r="3"/><circle cx="105" cy="100" r="3"/><circle cx="91" cy="98" r="3"/><circle cx="114" cy="95" r="2"/><circle cx="99" cy="76" r="2"/></g><circle class="draw" cx="100" cy="90" r="30"/><circle class="draw" cx="100" cy="90" r="46" stroke-dasharray="2 5"/></svg>
+      <h3>Find it</h3><p>A small recorder in your game notes how long each frame took and where the player was. Gamiq finds the places where slow frames pile up.</p><a class="pill" href="/docs/playtests">Record a playtest</a>
+    </article>
+    <article>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><rect class="draw" x="52" y="30" width="112" height="70"/><rect class="draw" x="42" y="48" width="112" height="70" fill="#B7BDC5"/><rect class="fill" x="32" y="66" width="112" height="78"/><circle class="fill-bad" cx="50" cy="86" r="6"/><path d="M64 86H124M46 106H124M46 122H98" stroke="#F4F5F6" stroke-width="4"/></svg>
+      <h3>Track it once</h3><p>Every spot becomes one Jira bug with its worst frame, the runs it affected and the build it started in.</p><a class="pill" href="/docs/demo">Try the sample level</a>
+    </article>
+    <article>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="draw" cx="100" cy="95" r="62"/><circle class="fill-good" cx="100" cy="95" r="44"/><path d="M80 96L95 111L122 80" fill="none" stroke="#F4F5F6" stroke-width="9"/></svg>
+      <h3>Prove it</h3><p>Say which build has the fix. Jira refuses to close the bug until a playtest of that build passes through cleanly.</p><a class="pill" href="/docs/prove">Prove a fix</a>
+    </article>
+    <article>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path class="draw" d="M10 120H190"/><path class="draw" d="M10 88H190" stroke-dasharray="3 5"/><g class="fill"><rect x="18" y="104" width="10" height="16"/><rect x="36" y="100" width="10" height="20"/><rect x="54" y="106" width="10" height="14"/><rect x="72" y="102" width="10" height="18"/><rect x="90" y="105" width="10" height="15"/><rect x="108" y="101" width="10" height="19"/><rect x="126" y="104" width="10" height="16"/></g><g class="fill-bad"><rect x="144" y="58" width="10" height="62"/><rect x="162" y="42" width="10" height="78"/></g></svg>
+      <h3>Keep it fixed</h3><p>If the stutter returns in a newer build, the same bug reopens with the new numbers.</p><a class="pill" href="/docs/prove#regression">See what happens</a>
+    </article>
+  </div>
+</section>
+
+<section class="pair" aria-label="The same bug before and after proof">
+  <figure data-in><div class="crop"><img src="/img/refused.webp" alt="The Bridge bug in Jira: not revisited, so closing it is refused" width="1920" height="1080" loading="lazy"></div><figcaption>Nobody went back to check. The bug stays open.</figcaption></figure>
+  <figure data-in><div class="crop"><img src="/img/proven.webp" alt="The same bug: proven fixed, slow frames down from 5.8% to 0.0%" width="1920" height="1080" loading="lazy"></div><figcaption>A clean playtest went through. Proven fixed.</figcaption></figure>
+</section>
+
+<section class="parts">
+  <div class="lead" data-pin>
+    <img src="/img/issues.webp" alt="Gamiq's list of bugs, one for each problem spot" width="1920" height="1080" loading="lazy">
+    <div><h2>Works where your team works.</h2><p>Built on Atlassian Forge, with no outside servers. Fixed rules decide what is proven, never AI.</p></div>
+  </div>
+  <div class="grid">
+    <a href="/docs/demo" data-in><h3>Level map</h3><p>Every problem spot, in your Jira project</p></a>
+    <a href="/docs/prove" data-in><h3>Bug panel</h3><p>The measurements, on the bug itself</p></a>
+    <a href="/docs/validator" data-in><h3>Jira workflow</h3><p>No proof, no Done</p></a>
+    <a href="/docs/rovo#graph" data-in><h3>Teamwork Graph</h3><p>Every playtest, linked to its bug</p></a>
+    <a href="/docs/rovo" data-in><h3>Rovo agent</h3><p>Ask if a fix is really proven</p></a>
+    <a href="/docs/rovo#mcp" data-in><h3>MCP tools</h3><p>For AI assistants outside Jira</p></a>
+    <a href="/docs/playtests" data-in><h3>Godot, Unity, Unreal</h3><p>Recorders you add to your game</p></a>
+    <a href="/docs/playtests#build-server" data-in><h3>Build servers</h3><p>Send playtests automatically</p></a>
+  </div>
+</section>
+
+<section class="cta"><h2 data-in>Find it.<br>Prove it.</h2><div><a class="pill solid" href="/install">Install Gamiq</a><a class="pill" href="/docs">Read the docs</a></div></section>

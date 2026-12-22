@@ -1,0 +1,24 @@
+<!-- Start here | What Gamiq does, and the words it uses. -->
+<p>Gamiq is a Jira app for game teams. It finds where your game stutters, creates one bug for each spot, and keeps that bug open until a later playtest shows the problem is gone.</p>
+<h2>The quickest way to see it</h2>
+<ol>
+<li><a href="/docs/install">Install Gamiq</a> and choose a Jira project.</li>
+<li><a href="/docs/demo">Load the sample level</a>, which comes with 40 playtests.</li>
+<li><a href="/docs/prove">Prove a fix</a> on the Bridge bug.</li>
+</ol>
+<h2>Words to know</h2>
+<table>
+<tr><th>Capture</th><td>The recording of one playtest: how long frames took, and where the player was.</td></tr>
+<tr><th>Frame budget</th><td>The time each frame may take. At 60 frames a second that is 16.7 ms.</td></tr>
+<tr><th>Hotspot</th><td>A place in the level where frames often go over the budget.</td></tr>
+<tr><th>Build</th><td>A numbered version of your game.</td></tr>
+</table>
+<h2>What each state means</h2>
+<table>
+<tr><th class="dot bad">Unresolved</th><td>Nobody has said which build has the fix.</td></tr>
+<tr><th class="dot warn">Not revisited</th><td>A fix was reported, but no playtest has been back to that spot.</td></tr>
+<tr><th class="dot bad">Still failing</th><td>A playtest went back, and it still stutters.</td></tr>
+<tr><th class="dot good">Revisited, passed</th><td>A playtest went back and found no slow frames. The bug can be closed.</td></tr>
+<tr><th class="dot good">Proven fixed</th><td>The bug was closed on that proof.</td></tr>
+<tr><th class="dot bad">Regressed</th><td>The stutter came back in a newer build.</td></tr>
+</table>

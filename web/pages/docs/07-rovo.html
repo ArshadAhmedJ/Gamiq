@@ -1,0 +1,21 @@
+<!-- Rovo and the Teamwork Graph | Ask about a fix in Rovo, see tested builds on the bug, and use Gamiq from other AI tools. -->
+<h2>Ask Rovo</h2>
+<p>Open Rovo and choose the agent <strong>Gamiq analyst</strong>. You can ask:</p>
+<ul>
+<li>Which hotspots are still failing?</li>
+<li>Did any fixed hotspot come back?</li>
+<li>Explain the hotspot on issue GAME-12.</li>
+</ul>
+<p>The agent quotes Gamiq's measurements. It can add a comment that asks for a new playtest, or note a fix, but it can't close a bug.</p>
+<h2 id="graph">Teamwork Graph</h2>
+<p>Gamiq sends each playtest result to Atlassian's Teamwork Graph and links it to its bug. Jira then shows it in the bug's Development section, so the team can see that a build was tested without opening Gamiq.</p>
+<p>An organization administrator turns this on once, under <strong>Connected apps</strong> in Atlassian Administration. Until then the bug panel shows “Not connected”, and everything else works as usual.</p>
+<h2 id="mcp">Other AI assistants</h2>
+<p>Four tools are offered through Atlassian's MCP server, the way AI assistants outside Jira connect to it. We have not tested them with an outside assistant yet.</p>
+<table>
+<tr><th>Get hotspot brief</th><td>Where the stutter is and what was measured.</td></tr>
+<tr><th>List unverified fixes</th><td>Fixes that still need a playtest.</td></tr>
+<tr><th>Request verification</th><td>Asks for a new playtest in a comment.</td></tr>
+<tr><th>Post fix note</th><td>Notes which build has the fix.</td></tr>
+</table>
+<p>None of them can move a bug to Done.</p>

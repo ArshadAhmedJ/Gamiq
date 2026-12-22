@@ -1,0 +1,26 @@
+<!-- Prove a fix | Report the build with the fix, then let a later playtest prove it. -->
+<p>Load the <a href="/docs/demo">sample level</a> first, then follow along on the Bridge bug.</p>
+<h2>Try to close it too early</h2>
+<ol>
+<li>Open the Bridge bug in Jira and find the panel <strong>Hotspot evidence</strong>.</li>
+<li>Set <strong>Fixed in build</strong> to 512 and press <strong>Save</strong>.</li>
+<li>Press <strong>Verify and close</strong>. Gamiq refuses, because no playtest of that build has been back to the bridge.</li>
+</ol>
+<img src="/img/refused.webp" alt="The bug panel: not revisited, so the bug can't be closed" width="1920" height="1080" loading="lazy">
+<h2>Close it with proof</h2>
+<ol>
+<li>In Gamiq, open <strong>Settings</strong> and press <strong>Load next capture (build 512)</strong>.</li>
+<li>Go back to the bug and press <strong>Verify and close</strong> again. It moves to Done as proven fixed.</li>
+</ol>
+<img src="/img/proven.webp" alt="The bug panel: proven fixed, with the numbers before and after" width="1920" height="1080" loading="lazy">
+<h2>What counts as proof</h2>
+<ul>
+<li>The playtest is from the build you named, or a later one.</li>
+<li>At least 60 recorded frames are inside the spot.</li>
+<li>None of them is over the frame budget.</li>
+</ul>
+<p>Try the same on <strong>Tunnel exit</strong>. It stays open, because no playtest went back there.</p>
+<h2 id="regression">If the stutter comes back</h2>
+<p>Gamiq keeps checking newer builds. If the spot stutters again, it reopens the same bug and adds the new numbers. To see it, press <strong>Load build 519 (regression)</strong> in Settings.</p>
+<h2>Closing without proof</h2>
+<p>A project administrator can use <strong>Admin override</strong> in the panel and has to give a reason. The reason stays with the bug.</p>
