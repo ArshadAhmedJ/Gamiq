@@ -6,7 +6,7 @@
 
 Gamiq is a Jira app for game teams. It finds where a game stutters, creates one Jira bug for each spot, and keeps that bug open until a later playtest shows the problem is gone.
 
-[Install on your Jira site](https://install.gamiq.falconosis.com) · [Website](https://gamiq.falconosis.com) · [Documentation](https://gamiq.falconosis.com/docs)
+[Install on your Jira site](https://install.gamiq.falconosis.com) · [Watch the video](https://www.youtube.com/watch?v=YsK8SlB0Tq0) · [Website](https://gamiq.falconosis.com) · [Documentation](https://gamiq.falconosis.com/docs)
 
 Built for Atlassian Codegeist 2026, category Apps for Software Teams, with the Teamwork Graph.
 
