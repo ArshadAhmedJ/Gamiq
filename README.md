@@ -17,7 +17,7 @@ Built for Atlassian Codegeist 2026, category Apps for Software Teams, with the T
 1. **Record.** A small recorder in the game notes how long each frame took and where the player was. Recorders for Godot, Unity and Unreal are in [engine-hooks](engine-hooks). The Godot one has been run in a real game; the Unity and Unreal ones have not been compiled yet.
 2. **Find.** Gamiq groups the slow frames from all playtests by place (DBSCAN clustering). Each group is a hotspot.
 3. **Track.** Every hotspot gets one Jira bug. New playtests update that bug instead of adding another.
-4. **Prove.** A developer sets the build that contains the fix. The bug can only be closed once a playtest of that build, or a later one, has passed through the spot with no slow frames.
+4. **Prove.** A developer sets the build that contains the fix. Gamiq closes the bug only when a playtest of that build, or a later one, has passed through the spot with enough frames measured and none of them slow. A project admin can override this with a written reason.
 5. **Watch.** If the stutter returns in a newer build, the same bug is reopened with the new numbers.
 
 ![The level map with the Bridge hotspot selected](docs/level-map.png)
@@ -35,10 +35,10 @@ A clean playtest closes it:
 | Part | What it does |
 |---|---|
 | Project page and bug panel (Custom UI) | The level map, and the measurements on each bug |
-| Workflow validator | Jira refuses to close a bug that isn't proven fixed |
-| Teamwork Graph connector | Sends every playtest result to the graph, linked to its bug |
-| Rovo agent | Answers questions from the measurements, and refuses to close a bug |
-| MCP tools | Let outside AI assistants read results and leave notes |
+| Workflow validator | Once an admin adds it, Jira refuses to close a bug that isn't proven fixed |
+| Teamwork Graph connector | Sends each bug's test results to the graph, build by build |
+| Rovo agent | Answers questions from the measurements. It can't close bugs |
+| MCP tools | Let outside AI assistants read results, ask for a playtest and report a fix build |
 | Web trigger, async queue, Forge SQL | Receive, process and store playtests, with no outside servers |
 
 AI never decides whether a bug is fixed. Fixed rules in [src/core](src/core) do.
@@ -47,13 +47,15 @@ AI never decides whether a bug is fixed. Fixed rules in [src/core](src/core) do.
 
 You need a Jira site where you are an administrator, with a company-managed software project. Sample playtests are built in.
 
-1. Install Gamiq, open your project and choose Apps > Gamiq.
-2. In Integrations, choose the project. In Settings, press **Load demo data**. Three hotspots and three bugs appear: Bridge, Market plaza and Tunnel exit.
-3. Open the Bridge bug and its Gamiq panel. Set **Fixed in build** to 512 and press **Verify and close**. It is refused, because no later playtest has been there.
-4. In Settings, press **Load next capture (build 512)**, then try the bug again. It is proven fixed and closes.
-5. Try the same on Tunnel exit. It stays open, because no playtest went back there.
-6. Optional: to make Jira's own Done step follow the rule, add the validator **Gamiq - require re-visit evidence** to that transition in the project's workflow.
-7. **Reset demo** removes the sample playtests, the hotspots and the bugs the app created.
+1. Install Gamiq, open your project and choose Gamiq in the project menu. If it isn't there, add it with **+ > Apps > Gamiq**.
+2. Optional, for the Teamwork Graph: before loading any data, connect Gamiq under Connected apps in Atlassian Administration. This needs an organisation admin.
+3. In Integrations, choose the project and press **Save project**. In Settings, press **Load demo data**. Three hotspots and three bugs appear: Bridge, Market plaza and Tunnel exit.
+4. Open the Bridge bug, click the apps icon under its title and choose **Hotspot evidence**. Type 512 in **Fixed in build** and press **Save**, then **Verify and close**. It is refused, because no playtest of that build has been there yet.
+5. In Settings, press **Load next capture (build 512)**, then try the bug again. It is proven fixed and closes.
+6. Do the same on Tunnel exit. It stays open, because no playtest went back there.
+7. Optional: **Load build 519 (regression)** brings the stutter back, and the Bridge bug is reopened.
+8. Optional: to make Jira's own Done step follow the rule, add the validator **Gamiq - require re-visit evidence** to that transition in the project's workflow.
+9. **Reset demo** removes the sample playtests, the hotspots and the bugs the app created. Records already sent to the Teamwork Graph stay there.
 
 ## Set up your own copy
 
@@ -118,11 +120,11 @@ Responses (static): `202` accepted, `400` bad CSV or unknown frame budget for th
 
 Last changed on 2026-12-22.
 
-- **What Gamiq stores:** playtest recordings (frame times, positions in the game level, build numbers), the hotspots found in them, and the keys of the Jira bugs it created. It doesn't ask for player names or accounts.
-- **Account IDs:** when someone posts a note through the MCP tools, Gamiq keeps their Atlassian account ID with the time, to stop the same note being posted twice in a row.
-- **Notes and reasons** that people type into Gamiq are kept with the bug.
-- **Where:** in Atlassian Forge storage for your own site. Gamiq sends nothing to services outside Atlassian.
-- **Teamwork Graph:** receives the build, the result and the bug it belongs to.
+- **What Gamiq stores:** playtest recordings (frame times, positions in the game level, build numbers, platform, code revision), the hotspots found in them, and the keys of the Jira bugs it created. It also stores your site address, the chosen project, level settings and the token your build server uses. It doesn't ask for player names or accounts.
+- **Account IDs:** when someone posts a note or asks for a playtest through the AI tools, Gamiq keeps their Atlassian account ID, the time and a fingerprint of the text, to stop duplicates. The text itself becomes a Jira comment.
+- **Overrides:** the reason for an override is kept by Gamiq and posted on the bug.
+- **Where:** in Atlassian Forge storage for your own site. Gamiq itself sends nothing outside Atlassian. If your admin allows outside AI assistants, they can read results for bugs the signed-in user can see.
+- **Teamwork Graph:** if connected, it receives the level name, build, dates, number of recordings, code revision, result and linked bug. Everyone on your site can see these records.
 - **Questions:** open an issue in this repository.
 
 ## Licence
