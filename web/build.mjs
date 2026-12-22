@@ -2,7 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const here = import.meta.dirname, read = (f) => readFileSync(`${here}/${f}`, 'utf8');
-const SITE = 'https://gamiq.xavio.dev', REPO = 'https://github.com/ArshadAhmedJ/Gamiq';
+const SITE = 'https://gamiq.falconosis.com', REPO = 'https://github.com/ArshadAhmedJ/Gamiq';
 
 // Each page starts with <!-- title | description -->
 const load = (file) => { const [, title, about, body] = read(file).match(/^<!-- (.+?) \| (.+?) -->\n([^]*)$/); return { title, about, body }; };

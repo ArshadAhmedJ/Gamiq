@@ -1,10 +1,12 @@
-![Gamiq: every frame tells a story](docs/cover.png)
+![Gamiq: find every stutter, prove every fix](docs/cover.png)
 
 # Gamiq
 
 **Find every stutter in your game. Prove every fix.**
 
 Gamiq is a Jira app for game teams. It finds where a game stutters, creates one Jira bug for each spot, and keeps that bug open until a later playtest shows the problem is gone.
+
+[Install on your Jira site](https://install.gamiq.falconosis.com) · [Website](https://gamiq.falconosis.com) · [Documentation](https://gamiq.falconosis.com/docs)
 
 Built for Atlassian Codegeist 2026, category Apps for Software Teams, with the Teamwork Graph.
 
@@ -20,15 +22,15 @@ Built for Atlassian Codegeist 2026, category Apps for Software Teams, with the T
 4. **Prove.** A developer sets the build that contains the fix. Gamiq closes the bug only when a playtest of that build, or a later one, has passed through the spot with enough frames measured and none of them slow. A project admin can override this with a written reason.
 5. **Watch.** If the stutter returns in a newer build, the same bug is reopened with the new numbers.
 
-![The level map with the Bridge hotspot selected](docs/level-map.png)
+![The level map with the Bridge hotspot selected](docs/level-map.jpg)
 
 No playtest at that spot means no proof, so the bug stays open:
 
-![A bug that can't be closed because no playtest went back](docs/not-proven.png)
+![A bug that can't be closed because no playtest went back](docs/not-proven.jpg)
 
 A clean playtest closes it:
 
-![The same bug, proven fixed](docs/proven.png)
+![The same bug, proven fixed](docs/proven.jpg)
 
 ## Built on Atlassian
 
